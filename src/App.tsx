@@ -11,6 +11,9 @@ import { PricingSection } from "./components/PricingSection";
 import { Footer } from "./components/Footer";
 import { LightboxModal, type LightboxItem } from "./components/LightboxModal";
 import { CHART_NOTE_SLIDES, FEATURES } from "./data/showcaseItems";
+import { AdPixels } from "./components/tracking/AdPixels";
+import { HeatmapTracker } from "./components/tracking/HeatmapTracker";
+import { ScrollTracker } from "./components/tracking/ScrollTracker";
 
 const VIDEO_SLOT_SRC = "/media/video-add-canva.mp4";
 const CHECKOUT_URL = APP_CONFIG.stripePaymentUrl;
@@ -59,6 +62,9 @@ export function App() {
       <Header priceLabel={LICENSE_PRICE} />
 
       <main>
+        <AdPixels />
+        <HeatmapTracker />
+        <ScrollTracker />
         <HeroSection videoSrc={VIDEO_SLOT_SRC} priceLabel={LICENSE_PRICE} />
         <PrivacyGuarantee />
         <FeatureShowcase onOpenLightbox={setLightboxIndex} />
