@@ -1,0 +1,136 @@
+export interface TikTokPixel {
+  (...args: unknown[]): void;
+  methods?: string[];
+  setAndDefer?: (target: Record<string, unknown>, method: string) => void;
+  load?: (id: string) => void;
+  page?: () => void;
+  track?: (event: string, data?: Record<string, unknown>) => void;
+  [key: string]: unknown;
+}
+
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+    _fbq?: unknown;
+    ttq?: TikTokPixel;
+    TiktokAnalyticsObject?: string;
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+    clarity?: (...args: unknown[]) => void;
+  }
+}
+
+export interface UtmParams {
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_content?: string;
+}
+
+const UTM_STORAGE_KEY = "tjp_utm_attribution";
+
+export function captureUtmParams(): UtmParams {
+  if (typeof window === "undefined") return {};
+
+  const params = new URLSearchParams(window.location.search);
+  const keys: (keyof UtmParams)[] = [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_content",
+  ];
+
+  const found: UtmParams = {};
+  let hasAny = false;
+
+  for (const key of keys) {
+    const val = params.get(key);
+    if (val) {
+      found[key] = val;
+      hasAny = true;
+    }
+  }
+
+  if (hasAny) {
+    sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(found));
+    return found;
+  }
+
+  try {
+    const stored = sessionStorage.getItem(UTM_STORAGE_KEY);
+    return stored ? (JSON.parse(stored) as UtmParams) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function isTrackingEnabled(): boolean {
+  return (
+    import.meta.env.PROD ||
+    import.meta.env.VITE_ENABLE_TRACKING_IN_DEV === "true"
+  );
+}
+
+export function trackCustomEvent(
+  eventName: string,
+  params: Record<string, unknown> = {},
+): void {
+  if (!isTrackingEnabled()) return;
+
+  const attribution = captureUtmParams();
+  const payload = { ...attribution, ...params };
+
+  // Google Analytics 4
+  if (typeof window.gtag === "function") {
+    window.gtag("event", eventName, payload);
+  }
+
+  // Meta Pixel
+  if (typeof window.fbq === "function") {
+    window.fbq("trackCustom", eventName, payload);
+  }
+
+  // TikTok Pixel
+  if (window.ttq && typeof window.ttq.track === "function") {
+    window.ttq.track(eventName, payload);
+  }
+}
+
+export function trackCheckoutClick(details: {
+  planName: string;
+  price: number;
+  currency?: string;
+  location?: string;
+}): void {
+  if (!isTrackingEnabled()) return;
+
+  const currency = details.currency ?? "USD";
+  const attribution = captureUtmParams();
+  const payload = {
+    content_name: details.planName,
+    value: details.price,
+    currency,
+    cta_location: details.location ?? "landing_page",
+    ...attribution,
+  };
+
+  // Standard checkout intent events across all 3 ad platforms
+  if (typeof window.fbq === "function") {
+    window.fbq("track", "InitiateCheckout", payload);
+  }
+
+  if (window.ttq && typeof window.ttq.track === "function") {
+    window.ttq.track("InitiateCheckout", payload);
+  }
+
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "begin_checkout", {
+      currency,
+      value: details.price,
+      items: [
+        { item_name: details.planName, price: details.price, quantity: 1 },
+      ],
+      ...attribution,
+    });
+  }
+}
