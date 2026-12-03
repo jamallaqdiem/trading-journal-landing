@@ -26,12 +26,20 @@ const LIGHTBOX_ITEMS: LightboxItem[] = [
     title: f.title,
     mediaSrc: f.mediaSrc,
   })),
-  ...CHART_NOTE_SLIDES.map((s) => ({
-    code: s.code,
-    label: s.label,
-    title: s.title,
-    mediaSrc: s.mediaSrc,
-  })),
+  ...CHART_NOTE_SLIDES.flatMap((s) => [
+    {
+      code: s.code,
+      label: `${s.label} • Chart`,
+      title: s.title,
+      mediaSrc: s.mediaSrc,
+    },
+    {
+      code: s.code,
+      label: `${s.label} • Notes`,
+      title: s.noteTitle,
+      mediaSrc: s.notesSrc,
+    },
+  ]),
 ];
 
 export function App() {
