@@ -6,7 +6,6 @@ import { HeroSection } from "./components/HeroSection";
 import { PrivacyGuarantee } from "./components/PrivacyGuarantee";
 import { FeatureShowcase } from "./components/FeatureShowcase";
 import { ChartsAndNotesSection } from "./components/ChartsAndNotesSection";
-import { FounderAndSupport } from "./components/FounderAndSupport";
 import { PricingSection } from "./components/PricingSection";
 import { Footer } from "./components/Footer";
 import { LightboxModal, type LightboxItem } from "./components/LightboxModal";
@@ -14,6 +13,8 @@ import { CHART_NOTE_SLIDES, FEATURES } from "./data/showcaseItems";
 import { AdPixels } from "./components/tracking/AdPixels";
 import { HeatmapTracker } from "./components/tracking/HeatmapTracker";
 import { ScrollTracker } from "./components/tracking/ScrollTracker";
+import { CustomBrokerSyncSection } from "./components/CustomBrokerSyncSection";
+import { FounderSignature } from "./components/FounderSignature";
 
 const VIDEO_SLOT_SRC = "/media/video-add-canva.mp4";
 const CHECKOUT_URL = APP_CONFIG.stripePaymentUrl;
@@ -80,8 +81,9 @@ export function App() {
           lightboxOffset={FEATURES.length}
           onOpenLightbox={setLightboxIndex}
         />
-        <FounderAndSupport />
+        <FounderSignature linkedinUrl="https://www.linkedin.com/in/your-actual-slug" />
         <PricingSection checkoutUrl={CHECKOUT_URL} priceLabel={LICENSE_PRICE} />
+        <CustomBrokerSyncSection />
       </main>
 
       <Footer />

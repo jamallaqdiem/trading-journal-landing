@@ -1,7 +1,8 @@
-import { Activity, BarChart3, BookOpen, TrendingUp } from "lucide-react";
+import { Activity, BarChart3, FilePlus2, TrendingUp } from "lucide-react";
 
 const CHART_IMAGE_SRC = "/media/ibkr-img-1.png";
 const NOTES_IMAGE_SRC = "/media/notes-img.png";
+const FORM_IMAGE_SRC = "/media/form.png";
 
 export interface ChartNoteSlide {
   id: string;
@@ -37,8 +38,31 @@ export const FEATURES: FeatureItem[] = [
     description:
       "See daily net P&L, win rate, risk-to-reward discipline, and session status at a glance before placing your next trade.",
     highlight: "Spot overtrading and tilt early",
-    mediaSrc: "/media/overview-img.jpeg",
+    mediaSrc: "/media/overview.png",
     icon: TrendingUp,
+  },
+
+  {
+    id: "entries",
+    label: "Entries",
+    code: "MOD // 03",
+    title: "Clean Execution & Trade Entry Log",
+    description:
+      "Review entry prices, exits, sizing, and timing side by side to tighten execution consistency and keep chart proof for every trade.",
+    highlight: "Saved notes and charts become your winning assets",
+    mediaSrc: "/media/trades.png",
+    icon: Activity,
+  },
+  {
+    id: "log-trade",
+    label: "Log Trade",
+    code: "MOD // 04",
+    title: "Fast Multi-Market Trade Entry Form",
+    description:
+      "Log stocks, crypto pairs, and 5-decimal Forex trades with entry/exit prices, position sizing, psychology notes, and chart screenshots in one modal.",
+    highlight: "Built for stocks, crypto & Forex precision",
+    mediaSrc: FORM_IMAGE_SRC,
+    icon: FilePlus2,
   },
   {
     id: "metrics",
@@ -48,30 +72,8 @@ export const FEATURES: FeatureItem[] = [
     description:
       "Break down expectancy, drawdown curves, and setup performance so repeating errors stand out clearly.",
     highlight: "Turn raw trade history into edge",
-    mediaSrc: "/media/journal.img.jpeg",
+    mediaSrc: "/media/journal.png",
     icon: BarChart3,
-  },
-  {
-    id: "entries",
-    label: "Entries",
-    code: "MOD // 03",
-    title: "Clean Execution & Trade Entry Log",
-    description:
-      "Review entry prices, exits, sizing, and timing side by side to tighten execution consistency and keep chart proof for every trade.",
-    highlight: "Saved notes and charts become your winning assets",
-    mediaSrc: "/media/trades-img.jpeg",
-    icon: Activity,
-  },
-  {
-    id: "news-journal",
-    label: "News & Journal",
-    code: "MOD // 04",
-    title: "Market Catalysts Paired With Your Journal",
-    description:
-      "Connect session news events directly to your trade notes and emotional tags to build repeatable habits.",
-    highlight: "Context + reflection in one place",
-    mediaSrc: "/media/news-img.jpeg",
-    icon: BookOpen,
   },
 ];
 
