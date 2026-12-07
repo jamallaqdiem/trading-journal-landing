@@ -1,4 +1,4 @@
-import { Film, Play, Terminal } from "lucide-react";
+import { ArrowLeftRight, Film, LineChart, Play, Terminal } from "lucide-react";
 
 interface HeroSectionProps {
   videoSrc: string;
@@ -16,7 +16,13 @@ export function HeroSection({
           <Terminal className="h-3.5 w-3.5 text-amber-300" />
           <span className="text-emerald-300">SOFTWARE ENGINEER</span>
           <span className="text-slate-500">•</span>
-          <span className="text-amber-300">5 YEARS TRADING EXPERIENCE</span>
+          <span className="inline-flex items-center gap-1.5 text-amber-300">
+            <span className="text-cyan-300">STOCKS</span>
+            <span className="text-slate-500">•</span>
+            <span className="text-amber-300">₿ CRYPTO</span>
+            <span className="text-slate-500">•</span>
+            <span className="text-violet-300">FOREX</span>
+          </span>
           <span className="text-slate-500">•</span>
           <span className="text-cyan-300">{priceLabel} ONE-TIME</span>
         </div>
@@ -30,16 +36,30 @@ export function HeroSection({
 
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
           Built by a{" "}
-          <span className="rounded-md border border-emerald-400/30 bg-emerald-500/10 px-2 py-0.5 font-semibold text-emerald-300">
-            software engineer
-          </span>{" "}
+          <strong className="font-bold text-white">software engineer</strong>{" "}
           with{" "}
-          <span className="rounded-md border border-amber-400/35 bg-amber-500/10 px-2 py-0.5 font-semibold text-amber-300">
+          <strong className="font-bold text-white">
             5 years of trading experience
+          </strong>
+          . Track{" "}
+          <span className="inline-flex items-baseline gap-1 rounded-md border border-cyan-400/30 bg-cyan-500/10 px-2 py-0.5 font-medium text-cyan-200">
+            <LineChart className="h-3.5 w-3.5 self-center text-cyan-300" />
+            <span>stock market</span>
+          </span>{" "}
+          trades,{" "}
+          <span className="inline-flex items-baseline gap-1 rounded-md border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 font-medium text-amber-200">
+            <span aria-hidden="true" className="font-bold text-amber-300">
+              ₿
+            </span>
+            <span>crypto pairs</span>
           </span>
-          . Review your trades, charts, and notes privately on your own computer
-          so repeating mistakes stand out early and every session builds real
-          discipline.
+          , and{" "}
+          <span className="inline-flex items-baseline gap-1 rounded-md border border-violet-400/30 bg-violet-500/10 px-2 py-0.5 font-medium text-violet-200">
+            <ArrowLeftRight className="h-3.5 w-3.5 self-center text-violet-300" />
+            <span>Forex pairs</span>
+          </span>{" "}
+          privately on your own computer so repeating mistakes stand out early
+          and every session builds real discipline.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">

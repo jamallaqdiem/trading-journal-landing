@@ -5,16 +5,20 @@ import macGatekeeperImg from "../assets/macOs-guide.jpeg";
 import linuxInstallImg from "../assets/linux-guide.jpeg";
 import {
   ArrowLeft,
+  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Copy,
   Download,
+  ExternalLink,
   Image as ImageIcon,
   Laptop,
   Mail,
   Maximize2,
   Monitor,
   ShieldAlert,
+  ShieldCheck,
   Terminal,
   X,
 } from "lucide-react";
@@ -24,6 +28,8 @@ interface OsInstaller {
   osName: string;
   fileFormat: string;
   downloadUrl: string;
+  sha256?: string;
+  virusTotalUrl?: string;
   icon: typeof Monitor;
   installSteps: string[];
   bypassTitle: string;
@@ -40,6 +46,9 @@ const INSTALLERS: OsInstaller[] = [
     osName: "Windows",
     fileFormat: ".exe Installer",
     downloadUrl: APP_CONFIG.downloads.windows,
+    sha256: "4bb98611c9532bcb4f11b70ac95d9de454961b3ed9737c10ee325351945f7991",
+    virusTotalUrl:
+      "https://www.virustotal.com/gui/file/4bb98611c9532bcb4f11b70ac95d9de454961b3ed9737c10ee325351945f7991?nocache=1",
     icon: Monitor,
     installSteps: [
       "Download the .exe file and double-click it from your Downloads folder.",
@@ -60,6 +69,9 @@ const INSTALLERS: OsInstaller[] = [
     osName: "macOS",
     fileFormat: ".dmg Disk Image",
     downloadUrl: APP_CONFIG.downloads.mac,
+    sha256: "288d4044782a51925f0a032d03430b6ea9010c89f7993cc9cfd47f608be0eafb",
+    virusTotalUrl:
+      "https://www.virustotal.com/gui/file/288d4044782a51925f0a032d03430b6ea9010c89f7993cc9cfd47f608be0eafb?nocache=1",
     icon: Laptop,
     installSteps: [
       "Download the .dmg file and double-click it to open the disk image.",
@@ -80,25 +92,33 @@ const INSTALLERS: OsInstaller[] = [
     osName: "Linux",
     fileFormat: ".deb Package",
     downloadUrl: APP_CONFIG.downloads.linux,
+    sha256: "81157d971a162e187ed901bf232549301e952e7109a7bb19843f5dbc14f0c3c1",
+    virusTotalUrl:
+      "https://www.virustotal.com/gui/file/81157d971a162e187ed901bf232549301e952e7109a7bb19843f5dbc14f0c3c1?nocache=1",
     icon: Terminal,
     installSteps: [
       "Download the .deb package to your ~/Downloads folder.",
-      "Open a terminal and run: sudo apt install ./edgeledger.deb",
+      "Open a terminal and run: sudo apt install ./trading-journal-desktop_2.0.0_amd64.deb",
       "Launch Trading Analytics from your application menu.",
     ],
     bypassTitle: "Linux Package / Permissions",
     bypassSummary:
       "Install cleanly via apt or dpkg if your desktop file manager asks for permissions.",
     bypassSteps: [
-      "Run: sudo apt install ./edgeledger.deb (or sudo dpkg -i edgeledger.deb).",
+      "Run: sudo apt install ./trading-journal-desktop_2.0.0_amd64.deb (or sudo dpkg -i trading-journal-desktop_2.0.0_amd64.deb).",
       "If using an AppImage later, mark it executable with: chmod +x <file>.AppImage.",
     ],
     guideImageSrc: linuxInstallImg,
   },
 ];
 
+function isRealValue(value?: string): value is string {
+  return Boolean(value && !value.startsWith("PASTE_"));
+}
+
 export function DownloadsPage() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const guidesWithImages = INSTALLERS.filter((item) =>
     Boolean(item.guideImageSrc),
@@ -127,6 +147,18 @@ export function DownloadsPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [lightboxIndex, guidesWithImages.length]);
 
+  const handleCopyHash = async (id: string, hash: string) => {
+    try {
+      await navigator.clipboard.writeText(hash);
+      setCopiedId(id);
+      setTimeout(() => {
+        setCopiedId((current) => (current === id ? null : current));
+      }, 2000);
+    } catch {
+      setCopiedId(null);
+    }
+  };
+
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#040812] text-slate-100">
       <header className="border-b border-emerald-500/15 bg-[#040812]/85 backdrop-blur-xl">
@@ -148,7 +180,7 @@ export function DownloadsPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="max-w-2xl">
+        <div className="max-w-3xl">
           <p className="font-mono text-xs font-semibold tracking-widest text-emerald-400 uppercase">
             // Post-Purchase Installer Access
           </p>
@@ -156,14 +188,18 @@ export function DownloadsPage() {
             Download Your Desktop Installer
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-            Choose the installer for your operating system below and follow the
-            quick steps to get set up.
+            Choose the installer for your operating system below. The app runs
+            100% locally with SQLite storage—no broker logins, no exchange API
+            keys, and no background trade tracking.
           </p>
         </div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {INSTALLERS.map((item) => {
             const Icon = item.icon;
+            const hasHash = isRealValue(item.sha256);
+            const hasVtUrl = isRealValue(item.virusTotalUrl);
+
             return (
               <div
                 key={item.id}
@@ -191,6 +227,61 @@ export function DownloadsPage() {
                       </li>
                     ))}
                   </ol>
+
+                  {(hasHash || hasVtUrl) && (
+                    <div className="mt-5 rounded-xl border border-slate-800 bg-slate-950/85 p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-emerald-300">
+                          <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                          <span>VERIFICATION</span>
+                        </span>
+
+                        {hasVtUrl && (
+                          <a
+                            href={item.virusTotalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-mono text-[11px] text-cyan-300 transition hover:text-cyan-200 hover:underline"
+                          >
+                            <span>VirusTotal</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                      </div>
+
+                      {hasHash && item.sha256 && (
+                        <div className="mt-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-[10px] text-slate-400 uppercase">
+                              SHA-256 Checksum
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleCopyHash(item.id, item.sha256!)
+                              }
+                              className="inline-flex cursor-pointer items-center gap-1 rounded border border-slate-700 bg-slate-900 px-2 py-0.5 font-mono text-[10px] text-slate-200 transition hover:border-emerald-400/50 hover:text-emerald-300"
+                            >
+                              {copiedId === item.id ? (
+                                <>
+                                  <Check className="h-3 w-3 text-emerald-400" />
+                                  <span>Copied</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="h-3 w-3" />
+                                  <span>Copy</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
+                          <p className="mt-1 break-all font-mono text-[11px] leading-relaxed text-slate-300">
+                            {item.sha256}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <a
