@@ -5,8 +5,10 @@ import {
   Lock,
   Sparkles,
 } from "lucide-react";
+import type { MouseEvent } from "react";
 import { CheckoutTrustSteps } from "./CheckoutTrustSteps";
 import { StripeQrBadge } from "./StripQrBadge";
+import { trackCheckoutClick } from "../utils/analytics";
 
 interface PricingSectionProps {
   checkoutUrl: string;
@@ -19,6 +21,22 @@ export function PricingSection({
   priceLabel = "$27",
   qrSrc = "/media/stripeBQ27.png",
 }: PricingSectionProps) {
+  const numericPrice = Number(priceLabel.replace(/[^0-9.]/g, "")) || 27;
+
+  const handleCheckoutClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+
+    trackCheckoutClick({
+      planName: "Lifetime Desktop License",
+      price: numericPrice,
+      currency: "USD",
+      location: "pricing_section",
+    });
+
+    window.setTimeout(() => {
+      window.location.href = checkoutUrl;
+    }, 180);
+  };
   return (
     <section id="pricing" className="relative px-4 py-20 sm:px-6">
       <div className="mx-auto max-w-4xl">
@@ -80,6 +98,7 @@ export function PricingSection({
 
               <a
                 href={checkoutUrl}
+                onClick={handleCheckoutClick}
                 className="group mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-[0_0_25px_rgba(16,185,129,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_35px_rgba(16,185,129,0.6)]"
               >
                 <CreditCard className="h-4 w-4" />

@@ -1,4 +1,3 @@
-// src/components/tracking/ScrollTracker.tsx
 import { useEffect, useRef } from "react";
 import { isTrackingEnabled, trackCustomEvent } from "../../utils/analytics";
 
