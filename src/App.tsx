@@ -67,13 +67,13 @@ export function App() {
         aria-hidden="true"
         className="pointer-events-none fixed top-[-140px] left-1/2 -z-10 h-[520px] w-[920px] -translate-x-1/2 rounded-full bg-gradient-to-r from-emerald-500/15 via-teal-400/10 to-cyan-500/15 blur-[120px]"
       />
+      <AdPixels />
+      <HeatmapTracker />
+      <ScrollTracker />
 
       <Header priceLabel={LICENSE_PRICE} />
 
       <main>
-        <AdPixels />
-        <HeatmapTracker />
-        <ScrollTracker />
         <HeroSection videoSrc={VIDEO_SLOT_SRC} priceLabel={LICENSE_PRICE} />
         <PrivacyGuarantee />
         <FeatureShowcase onOpenLightbox={setLightboxIndex} />
@@ -81,7 +81,7 @@ export function App() {
           lightboxOffset={FEATURES.length}
           onOpenLightbox={setLightboxIndex}
         />
-        <FounderSignature linkedinUrl="https://www.linkedin.com/in/your-actual-slug" />
+        <FounderSignature />
         <PricingSection checkoutUrl={CHECKOUT_URL} priceLabel={LICENSE_PRICE} />
         <CustomBrokerSyncSection />
       </main>

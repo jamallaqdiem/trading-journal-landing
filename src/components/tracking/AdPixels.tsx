@@ -117,6 +117,22 @@ function initGoogleAnalytics(measurementId: string): void {
   gtagFn("config", measurementId);
 }
 
+function initGoogleTagManager(gtmId: string): void {
+  if (!gtmId || document.getElementById("gtm-script")) return;
+
+  window.dataLayer = window.dataLayer ?? [];
+  window.dataLayer.push({
+    "gtm.start": new Date().getTime(),
+    event: "gtm.js",
+  });
+
+  const script = document.createElement("script");
+  script.id = "gtm-script";
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
+  document.head.appendChild(script);
+}
+
 export function AdPixels() {
   const initializedRef = useRef(false);
 
@@ -129,10 +145,13 @@ export function AdPixels() {
     const metaId = import.meta.env.VITE_META_PIXEL_ID as string | undefined;
     const tiktokId = import.meta.env.VITE_TIKTOK_PIXEL_ID as string | undefined;
     const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
+    const gtmId =
+      (import.meta.env.VITE_GTM_ID as string | undefined) ?? "GTM-M4GBKZ4X";
 
     if (metaId) initMetaPixel(metaId.trim());
     if (tiktokId) initTikTokPixel(tiktokId.trim());
     if (gaId) initGoogleAnalytics(gaId.trim());
+    if (gtmId) initGoogleTagManager(gtmId.trim());
   }, []);
 
   return null;
