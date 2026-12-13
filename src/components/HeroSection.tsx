@@ -1,4 +1,4 @@
-import { ArrowLeftRight, Film, LineChart, Play, Terminal } from "lucide-react";
+import { Film, LineChart, Play, Terminal } from "lucide-react";
 
 interface HeroSectionProps {
   videoSrc: string;
@@ -19,9 +19,8 @@ export function HeroSection({
           <span className="inline-flex items-center gap-1.5 text-amber-300">
             <span className="text-cyan-300">STOCKS</span>
             <span className="text-slate-500">•</span>
-            <span className="text-amber-300">₿ CRYPTO</span>
+            <span className="text-amber-300">EQUITY</span>
             <span className="text-slate-500">•</span>
-            <span className="text-violet-300">FOREX</span>
           </span>
           <span className="text-slate-500">•</span>
           <span className="text-cyan-300">{priceLabel} ONE-TIME</span>
@@ -46,17 +45,9 @@ export function HeroSection({
             <LineChart className="h-3.5 w-3.5 self-center text-cyan-300" />
             <span>stock market</span>
           </span>{" "}
-          trades,{" "}
+          trades, and{" "}
           <span className="inline-flex items-baseline gap-1 rounded-md border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 font-medium text-amber-200">
-            <span aria-hidden="true" className="font-bold text-amber-300">
-              ₿
-            </span>
-            <span>crypto pairs</span>
-          </span>
-          , and{" "}
-          <span className="inline-flex items-baseline gap-1 rounded-md border border-violet-400/30 bg-violet-500/10 px-2 py-0.5 font-medium text-violet-200">
-            <ArrowLeftRight className="h-3.5 w-3.5 self-center text-violet-300" />
-            <span>Forex pairs</span>
+            <span>equity positions</span>
           </span>{" "}
           privately on your own computer so repeating mistakes stand out early
           and every session builds real discipline.
