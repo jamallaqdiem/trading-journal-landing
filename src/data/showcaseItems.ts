@@ -59,8 +59,8 @@ export const FEATURES: FeatureItem[] = [
     code: "MOD // 04",
     title: "Fast Multi-Market Trade Entry Form",
     description:
-      "Log stocks, crypto pairs, and 5-decimal Forex trades with entry/exit prices, position sizing, psychology notes, and chart screenshots in one modal.",
-    highlight: "Built for stocks, crypto & Forex precision",
+      "Log stocks, equity, and 5-decimal Forex trades with entry/exit prices, position sizing, psychology notes, and chart screenshots in one modal.",
+    highlight: "Built for stocks, equity precision",
     mediaSrc: FORM_IMAGE_SRC,
     icon: FilePlus2,
   },
