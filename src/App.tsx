@@ -58,15 +58,8 @@ export function App() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#040812] text-slate-100 selection:bg-emerald-400/30 selection:text-emerald-200">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-[linear-gradient(to_right,rgba(16,185,129,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,185,129,0.04)_1px,transparent_1px)] bg-[size:48px_48px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed top-[-140px] left-1/2 -z-10 h-[520px] w-[920px] -translate-x-1/2 rounded-full bg-gradient-to-r from-emerald-500/15 via-teal-400/10 to-cyan-500/15 blur-[120px]"
-      />
+    <div className="relative min-h-screen overflow-x-hidden bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+      <AdPixels />
       <AdPixels />
       <HeatmapTracker />
       <ScrollTracker />

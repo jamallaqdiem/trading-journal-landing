@@ -24,49 +24,51 @@ export function ChartsAndNotesSection({
   return (
     <section
       id="charts"
-      className="border-b border-slate-800/70 px-4 py-16 sm:px-6"
+      className="border-b border-slate-200 bg-slate-50 px-4 py-16 sm:px-6"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs font-semibold tracking-widest text-emerald-400 uppercase">
-              // Chart Proof + Written Notes
+            <p className="font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase">
+              Chart Proof + Written Notes
             </p>
-            <h2 className="mt-1.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-1.5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               Pair Any Chart With Structured Trade Notes
             </h2>
           </div>
-          <p className="font-mono text-xs text-slate-400">
+          <p className="font-mono text-xs text-slate-500">
             WORKS WITH ANY BROKER •{" "}
-            <span className="text-emerald-400">{activeChartSlide.label}</span>
+            <span className="font-semibold text-blue-600">
+              {activeChartSlide.label}
+            </span>
           </p>
         </div>
 
-        <div className="mt-8 rounded-2xl border border-slate-800/90 bg-[#070d19]/95 p-5 shadow-2xl sm:p-7">
+        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
           <div className="grid gap-7 lg:grid-cols-12 lg:items-center">
             <div className="space-y-4 lg:col-span-5">
-              <div className="inline-flex items-center gap-2 rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-300">
+              <div className="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 font-mono text-xs font-semibold text-blue-700">
                 <LineChart className="h-4 w-4" />
                 <span>{activeChartSlide.code}</span>
               </div>
 
-              <h3 className="text-2xl font-bold text-white">
+              <h3 className="text-2xl font-bold text-slate-900">
                 {activeChartSlide.title}
               </h3>
 
-              <p className="text-sm leading-relaxed text-slate-400">
+              <p className="text-sm leading-relaxed text-slate-600">
                 {activeChartSlide.summary}
               </p>
 
-              <div className="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
-                <p className="font-mono text-xs font-semibold text-emerald-400">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <p className="font-mono text-xs font-semibold text-blue-600">
                   {activeChartSlide.noteTitle}
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-700 sm:text-sm">
                   {activeChartSlide.noteBody}
                 </p>
-                <div className="mt-3 border-t border-slate-800/80 pt-2.5 text-xs text-slate-400">
-                  <span className="font-mono font-semibold text-cyan-300">
+                <div className="mt-3 border-t border-slate-200 pt-2.5 text-xs text-slate-600">
+                  <span className="font-mono font-semibold text-slate-900">
                     {activeChartSlide.ruleLabel}:{" "}
                   </span>
                   <span>{activeChartSlide.ruleText}</span>
@@ -75,9 +77,9 @@ export function ChartsAndNotesSection({
             </div>
 
             <div className="lg:col-span-7">
-              <div className="group relative overflow-hidden rounded-xl border border-slate-800 bg-slate-950 transition-all duration-300 hover:border-emerald-400/60 hover:shadow-[0_0_35px_-10px_rgba(16,185,129,0.4)]">
-                <div className="flex items-center justify-between border-b border-slate-800/90 bg-slate-950/95 px-4 py-2 text-xs text-slate-400">
-                  <span className="font-mono text-[11px] text-slate-300">
+              <div className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md transition-all duration-300 hover:border-blue-300">
+                <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-500">
+                  <span className="font-mono text-[11px] font-medium text-slate-600">
                     {activeChartSlide.label.toUpperCase()} — CHART + NOTES
                     PREVIEW
                   </span>
@@ -86,28 +88,28 @@ export function ChartsAndNotesSection({
                     onClick={() =>
                       onOpenLightbox(lightboxOffset + activeChartIndex)
                     }
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-400 hover:text-slate-950"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-600 hover:text-white"
                   >
                     <Maximize2 className="h-3.5 w-3.5" />
                     Full Screen
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 gap-2 p-2 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 bg-slate-50 p-2 sm:grid-cols-2">
                   <button
                     type="button"
                     onClick={() =>
                       onOpenLightbox(lightboxOffset + activeChartIndex)
                     }
                     aria-label="Open chart full screen"
-                    className="group/img relative aspect-video w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800/90 bg-black text-left"
+                    className="group/img relative aspect-video w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-200 bg-slate-900 text-left"
                   >
                     <img
                       src={activeChartSlide.mediaSrc}
                       alt="Trading chart showing trendlines, price levels, and volume"
                       className="h-full w-full object-cover transition-transform duration-300 group-hover/img:scale-105"
                     />
-                    <span className="pointer-events-none absolute bottom-2 left-2 rounded bg-slate-950/85 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+                    <span className="pointer-events-none absolute bottom-2 left-2 rounded bg-white/95 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-800 shadow-sm">
                       CHART
                     </span>
                   </button>
@@ -118,14 +120,14 @@ export function ChartsAndNotesSection({
                       onOpenLightbox(lightboxOffset + activeChartIndex)
                     }
                     aria-label="Open trade notes screenshot full screen"
-                    className="group/img relative aspect-video w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800/90 bg-black text-left"
+                    className="group/img relative aspect-video w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-200 bg-slate-900 text-left"
                   >
                     <img
                       src={activeChartSlide.notesSrc}
                       alt="Trade notes view inside the desktop app"
                       className="h-full w-full object-cover transition-transform duration-300 group-hover/img:scale-105"
                     />
-                    <span className="pointer-events-none absolute bottom-2 left-2 rounded bg-slate-950/85 px-2 py-0.5 font-mono text-[10px] text-cyan-300">
+                    <span className="pointer-events-none absolute bottom-2 left-2 rounded bg-white/95 px-2 py-0.5 font-mono text-[10px] font-semibold text-blue-700 shadow-sm">
                       NOTES
                     </span>
                   </button>
@@ -134,7 +136,7 @@ export function ChartsAndNotesSection({
             </div>
           </div>
 
-          <div className="mt-6 border-t border-slate-800/80 pt-5">
+          <div className="mt-6 border-t border-slate-200 pt-5">
             <div className="grid gap-3.5 sm:grid-cols-3">
               {CHART_NOTE_SLIDES.map((slide, idx) => {
                 const isSelected = slide.id === activeChartSlideId;
@@ -150,24 +152,24 @@ export function ChartsAndNotesSection({
                         onOpenLightbox(lightboxOffset + idx);
                       }
                     }}
-                    className={`group rounded-xl border p-3.5 text-left transition-all duration-300 hover:-translate-y-1 ${
+                    className={`group rounded-xl border p-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 ${
                       isSelected
-                        ? "border-emerald-400 bg-emerald-500/10 shadow-[0_0_24px_-6px_rgba(16,185,129,0.4)]"
-                        : "border-slate-800 bg-slate-900/60 hover:border-emerald-400/50 hover:bg-slate-900"
+                        ? "border-blue-500 bg-blue-50/50 shadow-sm ring-2 ring-blue-100"
+                        : "border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50"
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[11px] font-semibold text-emerald-400">
+                      <span className="font-mono text-[11px] font-semibold text-blue-600">
                         {slide.code}
                       </span>
-                      <span className="font-mono text-[10px] text-slate-400 group-hover:text-emerald-300">
+                      <span className="font-mono text-[10px] font-medium text-slate-500 group-hover:text-blue-600">
                         {isSelected ? "ACTIVE" : "PREVIEW"}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-sm font-bold text-white group-hover:text-emerald-300">
+                    <p className="mt-1.5 text-sm font-bold text-slate-900 group-hover:text-blue-600">
                       {slide.label}
                     </p>
-                    <p className="mt-1 line-clamp-2 text-xs text-slate-400">
+                    <p className="mt-1 line-clamp-2 text-xs text-slate-600">
                       {slide.noteBody}
                     </p>
                   </button>
