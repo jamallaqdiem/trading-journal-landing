@@ -39,7 +39,7 @@ export function CheckoutTrustSteps() {
       <div className="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
         <span className="inline-flex items-center gap-1">
           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-          One-time £27 payment (No subscriptions)
+          One-time $27 payment (No subscriptions)
         </span>
       </div>
     </div>
